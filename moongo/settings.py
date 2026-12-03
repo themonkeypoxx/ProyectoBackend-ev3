@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     #drf
     'rest_framework',
+    'rest_framework_simplejwt',
     #cors
     'corsheaders',
     #apps q hice
@@ -57,7 +58,6 @@ INSTALLED_APPS = [
     'apps.usuarios',
     'apps.autos',
     'apps.reservas', #esto es para los arriendos enrealidad, pero se entiende
-    'apps.api', #api
 ]
 
 MIDDLEWARE = [
@@ -177,3 +177,7 @@ LOGIN_REDIRECT_URL = '/autos/'#url a la q se va el cerote q inicie sesión
 LOGOUT_REDIRECT_URL = '/login/'#url a la q se va el cerote q cierre sesión
 
 
+CORS_ALLOWED_ORIGINS = [    
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+]
