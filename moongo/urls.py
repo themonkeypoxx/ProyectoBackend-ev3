@@ -4,6 +4,10 @@ from django.shortcuts import redirect
 from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
+
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('autos/', include('apps.autos.urls')),
@@ -12,6 +16,12 @@ urlpatterns = [
     path('registrar/', include('apps.usuarios.urls')),
     path('', lambda request: redirect('autos:lista')),
     path('reservas/', include('apps.reservas.urls')),
+
+
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api-auth/', include('rest_framework.urls')),
+
 ]
 
 if settings.DEBUG:
