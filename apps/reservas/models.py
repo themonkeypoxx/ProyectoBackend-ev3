@@ -19,3 +19,4 @@ class Reserva(models.Model):
     def __str__(self):
         #pensaba poner aquí también el username y el auto, pero no quiero cranearla ahora
         return f"Reserva iniciada el {self.fecha_inicio} y terminada el {self.fecha_fin}"
+
