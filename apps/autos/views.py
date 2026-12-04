@@ -116,3 +116,66 @@ def auto_eliminar(request, id):
         messages.success(request, f"Auto '{nombre}' eliminado.")
         return redirect('autos:gestion')
     return render(request, 'autos/auto_confirmar_eliminar.html', {'auto': auto})
+
+
+
+
+
+##################### DRF #######################
+from .serializer import SerializerAuto
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+
+
+######### Leer y crear
+
+@api_view(['GET','POST'])
+@permission_classes([IsAuthenticated])
+def lista_autos(request):
+    if request.method == 'GET':  
+        autos = Auto.objects.all()
+        serializer = SerializerAuto(autos, many=True)
+        return Response(serializer.data)
+
+    if request.method == 'POST': 
+        serializer = SerializerAuto(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+
+######## Borrar y editar
+
+
+
+@api_view(['GET','PUT','DELETE'])
+@permission_classes([IsAuthenticated])
+def detalle_auto(request, pk):
+    try:
+        auto = Auto.objects.get(pk=pk)
+    except Auto.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    if request.method == 'GET':
+        serializer = SerializerAuto(auto)
+        return Response(serializer.data)
+
+    if request.method == 'PUT':
+        serializer = SerializerAuto(auto, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    if request.method == 'DELETE':
+        auto.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+
+

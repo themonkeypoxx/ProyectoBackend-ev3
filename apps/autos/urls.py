@@ -10,4 +10,7 @@ urlpatterns = [
     path('gestion/nuevo/', views.auto_crear, name='crear'),
     path('gestion/<int:id>/editar/', views.auto_editar, name='editar'),
     path('gestion/<int:id>/eliminar/', views.auto_eliminar, name='eliminar'),
+
+    path('api/auto/', views.lista_autos),
+    path('api/auto/<int:pk>', views.detalle_auto),
 ]

@@ -176,8 +176,17 @@ AUTH_USER_MODEL = "usuarios.User"
 LOGIN_REDIRECT_URL = '/autos/'#url a la q se va el cerote q inicie sesión
 LOGOUT_REDIRECT_URL = '/login/'#url a la q se va el cerote q cierre sesión
 
-
+#para q se pueda conectar react
 CORS_ALLOWED_ORIGINS = [    
     'http://localhost:5173',
     'http://127.0.0.1:5173',
 ]
+
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ),
+}
