@@ -131,8 +131,9 @@ from rest_framework.permissions import IsAuthenticated
 
 ######### Leer y crear
 
+#@permission_classes([IsAuthenticated]) este es el decorador q hay q poner dps en la revision
+
 @api_view(['GET','POST'])
-@permission_classes([IsAuthenticated])
 def lista_autos(request):
     if request.method == 'GET':  
         autos = Auto.objects.all()
@@ -154,7 +155,6 @@ def lista_autos(request):
 
 
 @api_view(['GET','PUT','DELETE'])
-@permission_classes([IsAuthenticated])
 def detalle_auto(request, pk):
     try:
         auto = Auto.objects.get(pk=pk)
